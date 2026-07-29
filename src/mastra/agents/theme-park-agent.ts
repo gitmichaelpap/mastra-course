@@ -4,6 +4,10 @@ import { findQueueTimesParkTool } from "../tools/find-park-tools";
 import { getQueueTimesLiveTool } from "../tools/queue-times-tool";
 import { scrapeParkPageTool } from "../tools/scrape-park-page-tool";
 import { weatherTool } from "../tools/weather-tool";
+import {
+  ModerationProcessor,
+  PromptInjectionDetector,
+} from "@mastra/core/processors";
 
 export const themeParkAgent = new Agent({
   id: "theme-park-agent",
@@ -56,6 +60,19 @@ export const themeParkAgent = new Agent({
       },
     },
   }),
+  inputProcessors: [
+    new ModerationProcessor({
+      model: "google/gemini-3.6-flash",
+      categories: ["hate", "harassment", "violence"],
+      threshold: 0.7,
+      strategy: "block",
+    }),
+    new PromptInjectionDetector({
+      model: "google/gemini-3.6-flash",
+      threshold: 0.8,
+      detectionTypes: ["injection", "jailbreaks", "system-overrides"],
+    }),
+  ],
   tools: {
     findQueueTimesParkTool,
     getQueueTimesLiveTool,

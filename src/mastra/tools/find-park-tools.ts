@@ -12,7 +12,7 @@ type ParkGroup = {
 };
 
 export const findQueueTimesParkTool = createTool({
-  id: "findQueueTimesParkTool",
+  id: "find-queue-times-park",
   description: "Find a Queue-Times parkId by park name.",
   inputSchema: z.object({
     parkName: z.string().min(2).describe("Park name, like 'Animal Kingdom'"),

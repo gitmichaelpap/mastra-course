@@ -41,7 +41,11 @@ export const themeParkAgent = new Agent({
     - Keep most replies under 5 sentences.
   `,
   model: "google/gemini-3.6-flash",
-  memory: new Memory(),
+  memory: new Memory({
+    options: {
+      lastMessages: 20,
+    },
+  }),
   tools: {
     findQueueTimesParkTool,
     getQueueTimesLiveTool,

@@ -44,6 +44,16 @@ export const themeParkAgent = new Agent({
   memory: new Memory({
     options: {
       lastMessages: 20,
+      observationalMemory: {
+        model: "google/gemini-3.6-flash",
+        scope: "resource",
+        observation: {
+          messageTokens: 10_000,
+        },
+        reflection: {
+          observationTokens: 30_000,
+        },
+      },
     },
   }),
   tools: {

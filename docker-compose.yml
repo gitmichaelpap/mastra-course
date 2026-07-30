@@ -1,0 +1,16 @@
+services:
+  mastra-tutorial:
+    build: .
+    container_name: mastra-tutorial
+    restart: unless-stopped
+    ports:
+      - "4111:4111"
+    environment:
+      - PORT=4111
+      - HOST=0.0.0.0
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.mastra.rule=Host(`mastra.vertex3.cloud`) || Host(`mastra-tutorial.vertex3.cloud`)"
+      - "traefik.http.routers.mastra.entrypoints=websecure"
+      - "traefik.http.routers.mastra.tls.certresolver=letsencrypt"
+      - "traefik.http.services.mastra.loadbalancer.server.port=4111"
